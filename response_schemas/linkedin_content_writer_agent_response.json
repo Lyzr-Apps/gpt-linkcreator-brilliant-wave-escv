@@ -1,0 +1,38 @@
+{
+  "agent_name": "LinkedIn Content Writer Agent",
+  "agent_id": "6997c70c4411aad1ee5d124c",
+  "description": "Generates engaging, well-structured LinkedIn posts optimized for reach and engagement. Crafts compelling hooks, body content, CTAs, and relevant hashtags based on user's topic, tone, and audience preferences.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "hook": "string",
+      "body": "string",
+      "cta": "string",
+      "hashtags": [
+        "string"
+      ],
+      "full_post": "string",
+      "character_count": "number",
+      "engagement_tips": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "hook": "The attention-grabbing opening lines",
+      "body": "The main content of the post",
+      "cta": "The call-to-action",
+      "hashtags": [
+        "sample string"
+      ],
+      "full_post": "The complete formatted post ready to copy",
+      "character_count": 0,
+      "engagement_tips": [
+        "sample string"
+      ]
+    }
+  }
+}

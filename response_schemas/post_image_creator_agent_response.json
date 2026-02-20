@@ -1,0 +1,30 @@
+{
+  "agent_name": "Post Image Creator Agent",
+  "agent_id": "6997c70c6d697c9f3c2dabf5",
+  "description": "Generates high-quality, visually striking images tailored to the LinkedIn post content. Creates professional imagery that complements the written content and enhances visual engagement.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "image_description": "string",
+      "style": "string",
+      "suggested_alt_text": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "image_description": "Description of the generated image",
+      "style": "The visual style used",
+      "suggested_alt_text": "Accessibility alt text for the image"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input (Topic, Tone, Audience, Key Points)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "agent_content_writer",
+        "type": "Agent",
+        "label": "LinkedIn Content Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6997c70c4411aad1ee5d124c"
+      },
+      {
+        "id": "agent_image_creator",
+        "type": "Agent",
+        "label": "Post Image Creator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6997c70c6d697c9f3c2dabf5"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Generated Content",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "agent_content_writer" },
+      { "source": "input_node", "target": "agent_image_creator" },
+      { "source": "agent_content_writer", "target": "output_node" },
+      { "source": "agent_image_creator", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6997c70c4411aad1ee5d124c",
+      "name": "LinkedIn Content Writer Agent",
+      "description": "Generates engaging, well-structured LinkedIn posts optimized for reach and engagement. Crafts compelling hooks, body content, CTAs, and relevant hashtags based on user's topic, tone, and audience preferences.",
+      "agent_role": "Expert LinkedIn content strategist and copywriter",
+      "agent_goal": "Generate high-quality, engagement-optimized LinkedIn posts with compelling hooks, structured body content, clear CTAs, and relevant hashtags",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema": {
+        "result": {
+          "hook": "string",
+          "body": "string",
+          "cta": "string",
+          "hashtags": ["string"],
+          "full_post": "string",
+          "character_count": "number",
+          "engagement_tips": ["string"]
+        }
+      }
+    },
+    {
+      "agent_id": "6997c70c6d697c9f3c2dabf5",
+      "name": "Post Image Creator Agent",
+      "description": "Generates high-quality, visually striking images tailored to the LinkedIn post content. Creates professional imagery that complements the written content and enhances visual engagement.",
+      "agent_role": "Professional visual content creator and graphic designer",
+      "agent_goal": "Generate stunning, professional-quality images that perfectly complement LinkedIn post content",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "image_output_config": {
+        "model": "dall-e-3",
+        "credential_id": "lyzr_openai"
+      },
+      "voice_config": null,
+      "file_output": false,
+      "response_schema": {
+        "result": {
+          "image_description": "string",
+          "style": "string",
+          "suggested_alt_text": "string"
+        }
+      },
+      "module_outputs": {
+        "artifact_files": [
+          { "file_url": "string" }
+        ]
+      }
+    }
+  ]
+}
